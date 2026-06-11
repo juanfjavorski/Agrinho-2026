@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAgro - Futuro Sustentável | Agrinho</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Variáveis de Cores para facilitar manutenção */
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #52b788;
+            --secondary: #d8f3dc;
+            --dark: #1b4332;
+            --light: #f8f9fa;
+            --text: #2b2d42;
+            --success: #4ade80;
+            --error: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Estiloso */
+        header {
+            background: rgba(27, 67, 50, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        header .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        header .logo span { color: var(--primary-light); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--primary-light); }
+
+        /* Hero com visual de impacto */
+        .hero {
+            background: linear-gradient(135deg, rgba(27,67,50,0.9) 0%, rgba(45,106,79,0.7) 100%), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad451?q=80&w=1200') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 0 8%;
+        }
+
+        .hero-content { max-width: 700px; }
+
+        .badge {
+            background: var(--primary-light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Botões */
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s, background 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+        .btn-primary { background: var(--primary-light); color: var(--dark); }
+        .btn-primary:hover { background: #74c69d; }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; margin-left: 15px; }
+
+        /* Seção de Contadores */
+        .stats-section { padding: 60px 0; background: white; text-align: center; }
+
+        .section-title {
+            color: var(--dark);
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            padding: 30px;
+            background: var(--light);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .stat-card i { font-size: 40px; color: var(--primary); margin-bottom: 15px; }
+        .stat-card h3 { font-size: 45px; color: var(--dark); margin-bottom: 10px; }
+
+        /* Sistema de Abas (Tabs) */
+        .tech-section { padding: 80px 0; background: #f0f7f4; }
+        .section-subtitle { text-align: center; margin-top: -30px; margin-bottom: 40px; color: #555; }
+
+        .tabs-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .tab-menu { display: flex; background: var(--dark); }
+
+        .tab-btn {
+            flex: 1;
+            padding: 20px;
+            background: transparent;
+            color: #b7e4c7;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover, .tab-btn.active { background: var(--primary); color: white; }
+
+        .tab-content { padding: 40px; display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        .tab-content h3 { color: var(--primary); margin-bottom: 15px; }
+
+        /* Quiz Box Elaborado */
+        .quiz-section { padding: 80px 0; display: flex; justify-content: center; }
+
+        .quiz-box {
+            background: white;
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .progress-container {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 15px 0 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--primary-light);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-pergunta { font-size: 20px; font-weight: 600; margin-bottom: 25px; color: var(--dark); }
+
+        .quiz-alternativas button {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--light);
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: left;
+            margin-bottom: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-alternativas button:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: var(--secondary);
+        }
+
+        /* Feedback Educacional pós-resposta */
+        .feedback-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 15px;
+            font-weight: 500;
+            animation: slideUp 0.3s ease;
+        }
+
+        .feedback-box.correto { background-color: #d1fae5; color: #065f46; border-left: 5px solid var(--success); }
+        .feedback-box.errado { background-color: #fee2e2; color: #991b1b; border-left: 5px solid var(--error); }
+
+        .quiz-resultado { text-align: center; }
+        .trophy-icon { font-size: 60px; color: #fbbf24; margin-bottom: 20px; }
+
+        /* Animações */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; text-align: center; padding: 40px 0; font-size: 14px; }
+        .footer-tag { color: var(--primary-light); margin-top: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i> Eco<span>Agro</span>
+        </div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#impacto">Impacto</a>
+            <a href="#tecnologias">Tecnologias</a>
+            <a href="#desafio">Desafio Verde</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="badge">Concurso Agrinho 2026</span>
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>Descubra como a inovação tecnológica e o respeito à biodiversidade estão garantindo o alimento de amanhã sem destruir o planeta hoje.</p>
+            <div class="hero-buttons">
+                <a href="#tecnologias" class="btn btn-primary">Conhecer Tecnologias</a>
+                <a href="#desafio" class="btn btn-secondary">Testar Conhecimentos</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="impacto" class="stats-section">
+        <div class="container">
+            <h2 class="section-title">O Poder do Agro Sustentável</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h3 class="counter" data-target="45">0</h3>
+                    <p>% de redução no uso de água com irrigação inteligente</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3 class="counter" data-target="35">0</h3>
+                    <p>Milhões de hectares usando Integração Lavoura-Pecuária</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <h3 class="counter" data-target="20">0</h3>
+                    <p>% a menos de emissão de CO₂ na produção atual</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tecnologias" class="tech-section">
+        <div class="container">
+            <h2 class="section-title">Pilares do Equilíbrio Ambiental</h2>
+            <p class="section-subtitle">Clique nas abas para explorar as soluções que unem produtividade e conservação.</p>
+            
+            <div class="tabs-container">
+                <div class="tab-menu">
+                    <button class="tab-btn active" onclick="mudarAba(event, 'bioinsumos')">Bioinsumos</button>
+                    <button class="tab-btn" onclick="mudarAba(event, 'ilpf')">Sistema ILPF</button>
+                    <button class="tab-btn" onclick="mudarAba(event, 'digital')">Campo Digital</button>
+                </div>
+                
+                <div id="bioinsumos" class="tab-content active">
+                    <h3>Defensivos Naturais e Biologia do Solo</h3>
+                    <p>Os bioinsumos utilizam microrganismos, insetos benéficos e extratos vegetais para controlar pragas e fertilizar a terra. Isso reduz drasticamente a dependência de produtos químicos sintéticos, protegendo os lençóis freáticos e os polinizadores, como as abelhas.</p>
+                </div>
+                
+                <div id="ilpf" class="tab-content">
+                    <h3>Integração Lavoura-Pecuária-Floresta</h3>
+                    <p>Uma estratégia pioneira onde se cultiva grãos, carne/leite e madeira na mesma área. A sombra das árvores conforta o gado, as raízes profundas recuperam o solo e a fazenda captura muito mais carbono da atmosfera do que emite.</p>
+                </div>
+                
+                <div id="digital" class="tab-content">
+                    <h3>Internet das Coisas (IoT) e Sensores</h3>
+                    <p>Sensores instalados no solo medem a umidade exata em tempo real, enquanto drones detectam manchas de pragas antes que elas se espalhem. O resultado? Aplicação cirúrgica de recursos, evitando desperdícios e poupando recursos naturais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="desafio" class="quiz-section">
+        <div class="quiz-box">
+            <div class="quiz-header">
+                <h2>Desafio AgroConsciente</h2>
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+            
+            <div id="quiz-body">
+                <p id="quiz-pergunta" class="quiz-pergunta">Carregando...</p>
+                <div id="quiz-alternativas" class="quiz-alternativas"></div>
+                
+                <div id="feedback-box" class="feedback-box" style="display: none;">
+                    <p id="feedback-texto"></p>
+                </div>
+                
+                <button id="btn-proxima-pergunta" class="btn btn-primary" style="display: none; margin-top: 15px;">Avançar <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div id="quiz-resultado" style="display: none;" class="quiz-resultado">
+                <i class="fa-solid fa-trophy trophy-icon"></i>
+                <h3>Você concluiu a jornada!</h3>
+                <p id="placar-final" style="margin-bottom: 20px;"></p>
+                <button onclick="reiniciarQuiz()" class="btn btn-primary">Tentar Novamente</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Projeto Educacional Agrinho. Desenvolvido para a categoria Programação.</p>
+            <p class="footer-tag">Agro forte, futuro sustentável.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. MOTOR DO QUIZ EDUCACIONAL
+        const bancoPerguntas = [
+            {
+                pergunta: "Qual das alternativas define melhor o conceito de 'Equilíbrio entre Produção e Meio Ambiente'?",
+                alternativas: [
+                    "Reduzir drasticamente a produção de grãos para deixar a natureza intocada.",
+                    "Utilizar tecnologias modernas para produzir mais alimentos na mesma área, evitando o desmatamento.",
+                    "Aumentar as áreas de plantio ignorando as florestas nativas e reservas.",
+                    "Abandonar o uso de tecnologia e retornar aos métodos de plantio de séculos atrás."
+                ],
+                correta: 1,
+                explicacao: "A resposta correta é a segunda. A sustentabilidade no agro busca eficiência (produzir mais por hectare) usando tecnologia de ponta para poupar recursos naturais e conter a expansão sobre florestas."
+            },
+            {
+                pergunta: "Os bioinsumos atuam diretamente na sustentabilidade do ecossistema porque:",
+                alternativas: [
+                    "São produtos puramente sintéticos criados para esterilizar totalmente o solo.",
+                    "Substituem a água na irrigação, tornando o cultivo independente de chuvas.",
+                    "Utilizam a própria biologia da natureza para combater pragas e nutrir plantas, gerando menor impacto tóxico.",
+                    "Aceleram o crescimento das plantas usando modificações químicas agressivas."
+                ],
+                correta: 2,
+                explicacao: "Excelente! Os bioinsumos usam recursos biológicos (como fungos benéficos ou vespas predadoras) para manejo de pragas, gerando menor resíduo químico ambiental."
+            },
+            {
+                pergunta: "Qual o benefício ambiental direto trazido pela Agricultura de Precisão (com sensores e drones)?",
+                alternativas: [
+                    "Elimina completamente a necessidade de trabalhadores no campo.",
+                    "Faz com que as plantas cresçam independente das condições climáticas.",
+                    "Aplica insumos e água cirurgicamente onde é preciso, evitando desperdício e contaminação excessiva.",
+                    "Permite o plantio em áreas desérticas ou sem solo produtivo."
+                ],
+                correta: 2,
+                explicacao: "Isso mesmo! Drones e sensores detectam as necessidades exatas de cada metro quadrado. Menos desperdício significa solo e água mais puros!"
+            }
+        ];
+
+        let perguntaAtualIdx = 0;
+        let pontuacaoFinal = 0;
+
+        function carregarQuestao() {
+            const questao = bancoPerguntas[perguntaAtualIdx];
+            
+            // Atualiza Barra de Progresso
+            const porcentagemProgresso = ((perguntaAtualIdx) / bancoPerguntas.length) * 100;
+            document.getElementById("progress-bar").style.width = `${porcentagemProgresso}%`;
+
+            // Reseta elementos visuais
+            document.getElementById("feedback-box").style.display = "none";
+            document.getElementById("btn-proxima-pergunta").style.display = "none";
+
+            // Insere Texto da Pergunta
+            document.getElementById("quiz-pergunta").innerText = questao.pergunta;
+
+            // Renderiza Alternativas
+            const containerAlternativas = document.getElementById("quiz-alternativas");
+            containerAlternativas.innerHTML = "";
+
+            questao.alternativas.forEach((texto, index) => {
+                const btnAlt = document.createElement("button");
+                btnAlt.innerText = texto;
+                btnAlt.onclick = () => avaliarResposta(index, btnAlt);
+                containerAlternativas.appendChild(btnAlt);
+            });
+        }
+
+        function avaliarResposta(indiceSelecionado, botaoClicado) {
+            const questao = bancoPerguntas[perguntaAtualIdx];
+            const botoes = document.getElementById("quiz-alternativas").getElementsByTagName("button");
+            const feedbackBox = document.getElementById("feedback-box");
+            const feedbackTexto = document.getElementById("feedback-texto");
+
+            // Trava os botões para não permitir cliques duplos
+            for (let b of botoes) { b.disabled = true; }
+
+            // Verifica acerto
+            if (indiceSelecionado === questao.correta) {
+                botaoClicado.style.backgroundColor = "#93c5fd"; 
+                botaoClicado.style.borderColor = "var(--primary-light)";
+                feedbackBox.className = "feedback-box correto";
+                feedbackTexto.innerHTML = `<strong>Correto!</strong> ${questao.explicacao}`;
+                pontuacaoFinal++;
+            } else {
+                botaoClicado.style.backgroundColor = "#fca5a5"; 
+                botoes[questao.correta].style.backgroundColor = "#c6f6d5"; 
+                feedbackBox.className = "feedback-box errado";
+                feedbackTexto.innerHTML = `<strong>Não foi dessa vez.</strong> ${questao.explicacao}`;
+            }
+
+            feedbackBox.style.display = "block";
+            document.getElementById("btn-proxima-pergunta").style.display = "inline-block";
+        }
+
+        document.getElementById("btn-proxima-pergunta").onclick = () => {
+            perguntaAtualIdx++;
+            if (perguntaAtualIdx < bancoPerguntas.length) {
+                carregarQuestao();
+            } else {
+                // Fim do quiz
+                document.getElementById("progress-bar").style.width = "100%";
+                document.getElementById("quiz-body").style.display = "none";
+                document.getElementById("quiz-resultado").style.display = "block";
+                document.getElementById("placar-final").innerText = `Você acertou ${pontuacaoFinal} de ${bancoPerguntas.length} questões. Continue estudando para proteger nosso futuro!`;
+            }
+        };
+
+        function reiniciarQuiz() {
+            perguntaAtualIdx = 0;
+            pontuacaoFinal = 0;
+            document.getElementById("quiz-resultado").style.display = "none";
+            document.getElementById("quiz-body").style.display = "block";
+            carregarQuestao();
+        }
+
+        // 2. SISTEMA INTERATIVO DE ABAS
+        function mudarAba(evento, abaId) {
+            const conteudos = document.getElementsByClassName("tab-content");
+            for (let conteudo of conteudos) {
+                conteudo.classList.remove("active");
+            }
+
+            const botoesTab = document.getElementsByClassName("tab-btn");
+            for (let btn of botoesTab) {
+                btn.classList.remove("active");
+            }
+
+            document.getElementById(abaId).classList.add("active");
+            evento.currentTarget.classList.add("active");
+        }
+
+        // 3. ANIMAÇÃO DE CONTADORES NUMÉRICOS
+        function rodarContadores() {
+            const contadores = document.querySelectorAll('.counter');
+            
+            contadores.forEach(contador => {
+                const alvo = +contador.getAttribute('data-target');
+                const incremento = alvo / 50; 
+
+                const atualizarContagem = () => {
+                    const valorAtual = +contador.innerText;
+                    if (valorAtual < alvo) {
+                        contador.innerText = Math.ceil(valorAtual + incremento);
+                        setTimeout(atualizarContagem, 30);
+                    } else {
+                        contador.innerText = alvo;
+                    }
+                };
+                atualizarContagem();
+            });
+        }
+
+        // Inicialização completa ao abrir a página
+        window.onload = () => {
+            carregarQuestao();
+            rodarContadores();
+        };
+    </script>
+</body>
+</html>
